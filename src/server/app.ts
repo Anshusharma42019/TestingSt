@@ -55,6 +55,19 @@ export function createApp(options: AppOptions = {}): Express {
     })
   );
 
+  app.get("/", (_req: Request, res: Response) => {
+    res.status(200).json({
+      ok: true,
+      service: "Fintech Payment Gateway API",
+      endpoints: [
+        "GET /health",
+        "GET /api/payments",
+        "POST /api/payments/create",
+        "POST /api/payments/webhook",
+      ],
+    });
+  });
+
   app.get("/health", (_req: Request, res: Response) => {
     res.status(200).json({ ok: true });
   });
